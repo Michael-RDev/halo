@@ -75,7 +75,11 @@ that reads each mode-specific knob. `PreprocessingConfig` also refuses `--pack_s
 
 Over-length rows are dropped in `chat` and `--is_vlm` mode. `--mode text` instead
 truncates each document to `--max_length` (reserving the last slot for the appended EOS), unless
-`--pack_sequences` is set.
+`--pack_sequences` is set. With a fast Hugging Face tokenizer, each map worker encodes raw documents
+in batches and applies the length limit and EOS setting to each document individually.
+Halo builds the attention mask from the retained IDs. With the default dataset format and its
+integer mask, Halo checks the first mask value in Arrow to distinguish retained documents from
+rejection rows, whose mask is `[0]`.
 
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered
