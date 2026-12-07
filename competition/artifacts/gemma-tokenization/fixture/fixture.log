@@ -1,0 +1,335 @@
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+[INFO|hub.py:454] 2026-12-03 23:35:52,634 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1035] 2026-12-03 23:35:52,635 >> loading configuration file /g/gemma-68aa4a31353d-2edfc96f2051/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 23:35:52,642 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|hub.py:454] 2026-12-03 23:35:52,642 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1624] 2026-12-03 23:35:52,646 >> Offline mode: forcing local_files_only=True
+12/03/2026 23:35:54 - INFO - halo.data.sources.loading - Loading dataset from local file: /g/gemma-68aa4a31353d-2edfc96f2051/attempts/fixture-20261203T233513Z-5My7Qw/fixture-artifacts/base/fixture.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 14 examples [00:00, 2653.66 examples/s]
+tokenizing train (num_proc=2):   0%|          | 0/14 [00:00<?, ? examples/s]tokenizing train (num_proc=2):  50%|█████     | 7/14 [00:01<00:01,  5.24 examples/s]tokenizing train (num_proc=2): 100%|██████████| 14/14 [00:01<00:00,  9.21 examples/s]
+filtering train (num_proc=2):   0%|          | 0/14 [00:00<?, ? examples/s]filtering train (num_proc=2): 100%|██████████| 14/14 [00:00<00:00, 96.56 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/10 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10/10 [00:00<00:00, 429.16 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10/10 [00:00<00:00, 426.49 examples/s]
+tokenizing train (num_proc=2):   0%|          | 0/14 [00:00<?, ? examples/s]tokenizing train (num_proc=2):  50%|█████     | 7/14 [00:01<00:01,  5.50 examples/s]tokenizing train (num_proc=2): 100%|██████████| 14/14 [00:01<00:00,  9.87 examples/s]
+filtering train (num_proc=2):   0%|          | 0/14 [00:00<?, ? examples/s]filtering train (num_proc=2): 100%|██████████| 14/14 [00:00<00:00, 99.76 examples/s]
+packing the train split:   0%|          | 0/1 [00:00<?, ? examples/s]packing the train split: 100%|██████████| 1/1 [00:00<00:00, 141.17 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/6 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 6/6 [00:00<00:00, 1621.30 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 6/6 [00:00<00:00, 1574.14 examples/s]
+Map:   0%|          | 0/10 [00:00<?, ? examples/s]Map: 100%|██████████| 10/10 [00:00<00:00, 5310.59 examples/s]
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+[INFO|hub.py:454] 2026-12-03 23:36:22,696 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1035] 2026-12-03 23:36:22,696 >> loading configuration file /g/gemma-68aa4a31353d-2edfc96f2051/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 23:36:22,703 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|hub.py:454] 2026-12-03 23:36:22,703 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1624] 2026-12-03 23:36:22,707 >> Offline mode: forcing local_files_only=True
+12/03/2026 23:36:24 - INFO - halo.data.sources.loading - Loading dataset from local file: /g/gemma-68aa4a31353d-2edfc96f2051/attempts/fixture-20261203T233513Z-5My7Qw/fixture-artifacts/candidate/fixture.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 14 examples [00:00, 5160.41 examples/s]
+tokenizing train (num_proc=2):   0%|          | 0/14 [00:00<?, ? examples/s]tokenizing train (num_proc=2):  50%|█████     | 7/14 [00:01<00:01,  5.67 examples/s]tokenizing train (num_proc=2): 100%|██████████| 14/14 [00:01<00:00,  9.98 examples/s]
+filtering train:   0%|          | 0/14 [00:00<?, ? examples/s]filtering train: 100%|██████████| 14/14 [00:00<00:00, 1928.73 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/10 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10/10 [00:00<00:00, 2430.35 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10/10 [00:00<00:00, 2362.06 examples/s]
+tokenizing train (num_proc=2):   0%|          | 0/14 [00:00<?, ? examples/s]tokenizing train (num_proc=2):  50%|█████     | 7/14 [00:01<00:01,  5.38 examples/s]tokenizing train (num_proc=2): 100%|██████████| 14/14 [00:01<00:00,  9.67 examples/s]
+filtering train:   0%|          | 0/14 [00:00<?, ? examples/s]filtering train: 100%|██████████| 14/14 [00:00<00:00, 2540.13 examples/s]
+packing the train split:   0%|          | 0/1 [00:00<?, ? examples/s]packing the train split: 100%|██████████| 1/1 [00:00<00:00, 190.10 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/6 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 6/6 [00:00<00:00, 1774.12 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 6/6 [00:00<00:00, 1716.63 examples/s]
+Map:   0%|          | 0/10 [00:00<?, ? examples/s]Map: 100%|██████████| 10/10 [00:00<00:00, 5313.28 examples/s]
+PASS google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52: scalar/list calls, retained positions, unpacked and BFD artifacts in /g/gemma-68aa4a31353d-2edfc96f2051/attempts/fixture-20261203T233513Z-5My7Qw/fixture-artifacts

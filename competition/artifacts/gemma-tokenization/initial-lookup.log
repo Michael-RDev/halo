@@ -1,0 +1,46 @@
+[compare] scratch root /g/gemma-68aa4a31353d-2edfc96f2051/reference (from --root)
+[compare] gemma4-26b-a4b-tokenization-cpu16: 6 measured launches and 2 discarded warm-up launches, each a cold tokenization run over the whole sample on 16 pinned CPUs. A launch an earlier run of the same base, head and kit finished is read back.
+Traceback (most recent call last):
+  File "/g/gemma-68aa4a31353d-2edfc96f2051/repo/scripts/benchmarks/reference/compare.py", line 655, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/g/gemma-68aa4a31353d-2edfc96f2051/repo/scripts/benchmarks/reference/compare.py", line 643, in main
+    return run(args)
+           ^^^^^^^^^
+  File "/g/gemma-68aa4a31353d-2edfc96f2051/repo/scripts/benchmarks/reference/compare.py", line 328, in run
+    model_dir=resolve_model_dir(row),
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/g/gemma-68aa4a31353d-2edfc96f2051/repo/scripts/benchmarks/reference/launching.py", line 147, in resolve_model_dir
+    return snapshot_download(model["id"], revision=model["revision"], allow_patterns=TOKENIZER_FILES)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_http.py", line 266, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/_snapshot_download.py", line 395, in snapshot_download
+    tree_entries = {
+                   ^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/hf_api.py", line 4103, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    r = session.get(path, params=params, headers=headers, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/httpx/_client.py", line 1053, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/httpx/_client.py", line 977, in _send_handling_redirects
+    hook(request)
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_http.py", line 284, in hf_request_event_hook
+    raise OfflineModeIsEnabled(
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/api/models/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52?recursive=true&expand=false: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.

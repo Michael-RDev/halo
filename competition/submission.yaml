@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -57,8 +57,8 @@ run:
   command: "python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-tokenization-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 1.700     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,25 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: text-tokens/s
+  repeats: 3
+  baseline: 2305219.3
+  value: 3129504.0
+  conditions: 'reference row gemma4-26b-a4b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 6,8,10,12,14,16,18,20,38,40,42,44,46,48,50,52, a cold run of the whole sample per launch, one discarded
+    warm-up launch per side, 3 interleaved repeats per side, base 2edfc96f20515d17341b90bbee25ac3186076df2, gain 1.3576 (+35.76%):
+    the geometric mean of the speedups of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured:
+    none. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit,
+    the median base/head and the head''s warm-up launch: whole sample 62.0/50.2, 51.1. Seconds the head''s median saves in
+    the clock and from launch to exit: whole sample 11.8/11.8. The head''s warm-up launch in the clock over its measured median:
+    whole sample 1.02. CPU seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.74/0.68 by
+    process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 2305219.3
+    value: 3129504.0
   seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -138,7 +145,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -153,15 +160,16 @@ builds_on:
   - "https://github.com/whitecircle/halo/tree/2edfc96f20515d17341b90bbee25ac3186076df2/scripts/benchmarks/reference"
   - "https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
   - "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/MRCherryPie/halo-gemma-tokenization"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts:
+  - "competition/artifacts/gemma-tokenization/"
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: "Both CPU-only reference rows ran on the same H100-equipped Newton node. The tokenization result above is the official report block."
+limitations: "CPU text preparation and packing on one H100-equipped node. The kit uses fresh application caches and pre-reads sample and tokenizer files into the OS page cache."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
@@ -172,3 +180,9 @@ extra:
   reference_row: "gemma4-26b-a4b-tokenization-cpu16"
   preparation_row: "gemma4-26b-a4b-data-processing-cpu16"
   implementation_origin: "Raw-text tokenization code from the team's opt-hf candidate 2918760f192ec44d6fe2b4272b8aa1ea45a26b85."
+  measured_candidate: "68aa4a31353de386a5cfba75f5807f43c616b1d2"
+  tokenization_conditions: "100,000 input documents, 16 pinned CPUs, three measured repeats per checkout and one discarded warmup per checkout."
+  tokenization_medians: "Base 44.910 s, candidate 33.081 s. Sample CV 1.09% and 0.32%."
+  packed_preparation: "Base 2175.14 and candidate 2900.57 input rows/s (+33.35%). Median 45.974 and 34.476 s to save and reopen. Median launch wall 62.7 and 51.1 s."
+  output_equality: "100,000 retained documents, 103,527,061 raw token IDs with matching masks, EOS and source order. 22,159 packed rows and 90,458,604 tokens with matching segment boundaries across 8 artifacts."
+  fresh_command_seconds: "Base 111.677 s and candidate 101.987 s, each starting with an empty home and downloading its own inputs."

@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python",
+    "scripts/benchmarks/reference/compare.py",
+    "measure",
+    "gemma4-26b-a4b-tokenization-cpu16"
+  ],
+  "side": "base",
+  "commit": "2edfc96f20515d17341b90bbee25ac3186076df2",
+  "cold_user_home": true,
+  "dataset_and_tokenizer_downloads_included": true,
+  "cpu_ids": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52
+  ],
+  "seconds": 111.67670331001864,
+  "returncode": 0
+}

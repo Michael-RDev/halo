@@ -1,0 +1,392 @@
+{
+  "base_commit": "2edfc96f20515d17341b90bbee25ac3186076df2",
+  "head_commit": "68aa4a31353de386a5cfba75f5807f43c616b1d2",
+  "cpus_pinned": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52
+  ],
+  "model": {
+    "id": "google/gemma-4-26B-A4B-it",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  },
+  "versions": {
+    "datasets": "5.0.1",
+    "pyarrow": "24.0.0",
+    "python": "3.12.3",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "data_sha256": {
+    "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5",
+    "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf"
+  },
+  "official": {
+    "tokenization": {
+      "launches": [
+        {
+          "launch": "warm-up-head",
+          "rate": 3080571.365273089,
+          "measured_seconds": 33.606,
+          "launch_seconds": 51.1,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 365.547,
+          "stages": {
+            "load": 2.985
+          }
+        },
+        {
+          "launch": "warm-up-base",
+          "rate": 2303235.992300296,
+          "measured_seconds": 44.949,
+          "launch_seconds": 62.3,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 531.154,
+          "stages": {
+            "load": 2.946
+          }
+        },
+        {
+          "launch": "base-1",
+          "rate": 2340426.034557392,
+          "measured_seconds": 44.234,
+          "launch_seconds": 61.5,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 526.262,
+          "stages": {
+            "load": 2.886
+          }
+        },
+        {
+          "launch": "head-1",
+          "rate": 3113618.1512618912,
+          "measured_seconds": 33.25,
+          "launch_seconds": 50.3,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 362.765,
+          "stages": {
+            "load": 2.918
+          }
+        },
+        {
+          "launch": "head-2",
+          "rate": 3129503.9882059926,
+          "measured_seconds": 33.081,
+          "launch_seconds": 50.2,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 362.294,
+          "stages": {
+            "load": 2.873
+          }
+        },
+        {
+          "launch": "base-2",
+          "rate": 2305219.322226514,
+          "measured_seconds": 44.91,
+          "launch_seconds": 62.0,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 530.036,
+          "stages": {
+            "load": 2.896
+          }
+        },
+        {
+          "launch": "base-3",
+          "rate": 2291771.165330031,
+          "measured_seconds": 45.173,
+          "launch_seconds": 62.4,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 533.734,
+          "stages": {
+            "load": 2.973
+          }
+        },
+        {
+          "launch": "head-3",
+          "rate": 3131684.321665942,
+          "measured_seconds": 33.058,
+          "launch_seconds": 50.1,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 363.257,
+          "stages": {
+            "load": 2.898
+          }
+        }
+      ],
+      "rates": {
+        "base": {
+          "median": 2305219.322226514,
+          "cv_percent": 1.0865093228325207,
+          "median_clock_s": 44.91,
+          "median_launch_s": 62.0
+        },
+        "head": {
+          "median": 3129503.9882059926,
+          "cv_percent": 0.31557589091210925,
+          "median_clock_s": 33.081,
+          "median_launch_s": 50.2
+        }
+      },
+      "raw_ratio": 1.35757320704016,
+      "official_ratio": 1.35757320704016,
+      "noise": 0.02181987596725305,
+      "inside_noise": false,
+      "timing_target": true,
+      "batch_blocks": 391,
+      "rows": 100000,
+      "tokens": 103527061,
+      "ordered_sha256": "dae5e4493a27859e2b32382bb5dc99205eb24b3ef391b0a552054c3283387cab",
+      "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+      "tokenizer_sha256": "bca34862f49c6a63155300a313b0d3f901ad1c16d619d19c2677ba963449085d",
+      "cpus": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52
+      ],
+      "env": {
+        "HALO_DATASET_NUM_PROC": "16",
+        "TOKENIZERS_PARALLELISM": "false",
+        "RAYON_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null
+      },
+      "official_elapsed_s": 465.5,
+      "checks": [
+        "inputs",
+        "batch_digests",
+        "cold_launches",
+        "whole_launch"
+      ]
+    },
+    "data-processing": {
+      "launches": [
+        {
+          "launch": "warm-up-head",
+          "rate": 2769.699487605595,
+          "measured_seconds": 36.105,
+          "launch_seconds": 52.6,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 371.07,
+          "stages": {
+            "load": 3.892,
+            "map operation (tokenizing train)": 29.225,
+            "filter operation (filtering train)": 0.076,
+            "packing the train split": 2.485,
+            "write": 0.413
+          }
+        },
+        {
+          "launch": "warm-up-base",
+          "rate": 2197.657297321056,
+          "measured_seconds": 45.503,
+          "launch_seconds": 61.9,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 533.269,
+          "stages": {
+            "load": 3.939,
+            "map operation (tokenizing train)": 30.979,
+            "filter operation (filtering train)": 9.51,
+            "packing the train split": 0.654,
+            "write": 0.411
+          }
+        },
+        {
+          "launch": "base-1",
+          "rate": 2195.7753282684116,
+          "measured_seconds": 45.542,
+          "launch_seconds": 61.9,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 534.295,
+          "stages": {
+            "load": 3.898,
+            "map operation (tokenizing train)": 30.897,
+            "filter operation (filtering train)": 9.654,
+            "packing the train split": 0.685,
+            "write": 0.398
+          }
+        },
+        {
+          "launch": "head-1",
+          "rate": 2792.672028596962,
+          "measured_seconds": 35.808,
+          "launch_seconds": 52.1,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 369.081,
+          "stages": {
+            "load": 3.889,
+            "map operation (tokenizing train)": 29.105,
+            "filter operation (filtering train)": 0.076,
+            "packing the train split": 2.326,
+            "write": 0.399
+          }
+        },
+        {
+          "launch": "head-2",
+          "rate": 2926.2012055948967,
+          "measured_seconds": 34.174,
+          "launch_seconds": 50.7,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 370.497,
+          "stages": {
+            "load": 3.838,
+            "map operation (tokenizing train)": 29.111,
+            "filter operation (filtering train)": 0.076,
+            "packing the train split": 0.703,
+            "write": 0.431
+          }
+        },
+        {
+          "launch": "base-2",
+          "rate": 2175.1424718319054,
+          "measured_seconds": 45.974,
+          "launch_seconds": 62.7,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 541.017,
+          "stages": {
+            "load": 3.913,
+            "map operation (tokenizing train)": 31.39,
+            "filter operation (filtering train)": 9.56,
+            "packing the train split": 0.69,
+            "write": 0.411
+          }
+        },
+        {
+          "launch": "base-3",
+          "rate": 2150.537634408602,
+          "measured_seconds": 46.5,
+          "launch_seconds": 63.1,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 532.706,
+          "stages": {
+            "load": 4.01,
+            "map operation (tokenizing train)": 31.193,
+            "filter operation (filtering train)": 10.061,
+            "packing the train split": 0.82,
+            "write": 0.406
+          }
+        },
+        {
+          "launch": "head-3",
+          "rate": 2900.56851142824,
+          "measured_seconds": 34.476,
+          "launch_seconds": 51.1,
+          "cgroup_cpu_seconds": null,
+          "cpu_seconds": 373.04,
+          "stages": {
+            "load": 3.984,
+            "map operation (tokenizing train)": 29.297,
+            "filter operation (filtering train)": 0.075,
+            "packing the train split": 0.688,
+            "write": 0.419
+          }
+        }
+      ],
+      "rates": {
+        "base": {
+          "median": 2175.1424718319054,
+          "cv_percent": 1.041848295379038,
+          "median_clock_s": 45.974,
+          "median_launch_s": 62.7
+        },
+        "head": {
+          "median": 2900.56851142824,
+          "cv_percent": 2.4663623536157937,
+          "median_clock_s": 34.476,
+          "median_launch_s": 51.1
+        }
+      },
+      "raw_ratio": 1.3335073674440188,
+      "official_ratio": 1.3335073674440188,
+      "noise": 0.04159515475021763,
+      "inside_noise": false,
+      "timing_target": true,
+      "batch_blocks": 87,
+      "rows": 22159,
+      "tokens": 90458604,
+      "ordered_sha256": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1",
+      "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+      "tokenizer_sha256": "bca34862f49c6a63155300a313b0d3f901ad1c16d619d19c2677ba963449085d",
+      "cpus": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52
+      ],
+      "env": {
+        "HALO_DATASET_NUM_PROC": "16",
+        "TOKENIZERS_PARALLELISM": "false",
+        "RAYON_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null
+      },
+      "official_elapsed_s": 470.4,
+      "checks": [
+        "inputs",
+        "batch_digests",
+        "cold_launches",
+        "whole_launch"
+      ]
+    }
+  },
+  "primary_15_percent_outside_noise": true,
+  "companion_median_bake_faster": true,
+  "companion_median_launch_faster": true,
+  "full_artifact_parity": {
+    "prepack_rows": 100000,
+    "prepack_columns": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "source_ordinal_sha256": "baa5f49fbad78af4964d9ec7eaf2d6327b2d2ca1f4dcf54e2394dfff2e36d58e",
+    "eos_id": 1,
+    "tokenizer_class": "GemmaTokenizer",
+    "all_raw_eos_and_masks_valid": true,
+    "packed_artifacts_checked": 8,
+    "packed_columns": [
+      "input_ids",
+      "seq_lengths"
+    ],
+    "packed_tokens": 90458604,
+    "bfd_segments": 100000,
+    "source_documents_clipped_by_bfd": 3054,
+    "exact_raw_rows_and_masks": true,
+    "exact_packed_rows": true,
+    "bfd_segment_prefix_multiset_equal": true
+  }
+}
